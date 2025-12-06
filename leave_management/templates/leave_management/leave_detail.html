@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+
+{% block title %}Leave Request Details - HR360{% endblock %}
+
+{% block page_title %}Leave Request Details{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    
+    <!-- Action Buttons -->
+    <div class="row mb-4">
+        <div class="col-md-12 text-end">
+            <a href="{% url 'leave_list' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-2"></i> Back to List
+            </a>
+            {% if leave_request.status == 'PENDING' %}
+                {% if user.can_approve_leaves %}
+                <a href="{% url 'leave_review' leave_request.pk %}" class="btn btn-success">
+                    <i class="bi bi-check-circle me-2"></i> Review Request
+                </a>
+                {% else %}
+                <a href="{% url 'leave_update' leave_request.pk %}" class="btn btn-warning">
+                    <i class="bi bi-pencil me-2"></i> Edit
+                </a>
+                <a href="{% url 'leave_cancel' leave_request.pk %}" class="btn btn-danger">
+                    <i class="bi bi-x-circle me-2"></i> Cancel
+                </a>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="row">
+        <!-- Main Details -->
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Leave Request Information</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th width="200">Employee:</th>
+                            <td>{{ leave_request.employee.get_full_name }}</td>
+                        </tr>
+                        <tr>
+                            <th>Employee ID:</th>
+                            <td>{{ leave_request.employee.employee_id }}</td>
+                        </tr>
+                        <tr>
+                            <th>Leave Type:</th>
+                            <td>
+                                <span class="badge" style="--bg: {{ leave_request.leave_type.color }}; background-color: var(--bg)">
+                                    {{ leave_request.leave_type.name }}
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Start Date:</th>
+                            <td>{{ leave_request.start_date|date:"l, F j, Y" }}</td>
+                        </tr>
+                        <tr>
+                            <th>End Date:</th>
+                            <td>{{ leave_request.end_date|date:"l, F j, Y" }}</td>
+                        </tr>
+                        <tr>
+                            <th>Days Requested:</th>
+                            <td><strong>{{ leave_request.days_requested }}</strong> days</td>
+                        </tr>
+                        {% if leave_request.is_half_day %}
+                        <tr>
+                            <th>Half Day:</th>
+                            <td><span class="badge bg-info">Yes</span></td>
+                        </tr>
+                        {% endif %}
+                        <tr>
+                            <th>Status:</th>
+                            <td>
+                                {% if leave_request.status == 'PENDING' %}
+                                <span class="badge bg-warning fs-6">Pending</span>
+                                {% elif leave_request.status == 'APPROVED' %}
+                                <span class="badge bg-success fs-6">Approved</span>
+                                {% elif leave_request.status == 'REJECTED' %}
+                                <span class="badge bg-danger fs-6">Rejected</span>
+                                {% else %}
+                                <span class="badge bg-secondary fs-6">Cancelled</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Reason:</th>
+                            <td>{{ leave_request.reason|linebreaks }}</td>
+                        </tr>
+                        {% if leave_request.attachment %}
+                        <tr>
+                            <th>Attachment:</th>
+                            <td>
+                                <a href="{{ leave_request.attachment.url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-paperclip me-1"></i> View Document
+                                </a>
+                            </td>
+                        </tr>
+                        {% endif %}
+                        <tr>
+                            <th>Submitted:</th>
+                            <td>{{ leave_request.created_at|date:"M d, Y \a\t g:i A" }}</td>
+                        </tr>
+                        {% if leave_request.reviewed_by %}
+                        <tr>
+                            <th>Reviewed By:</th>
+                            <td>{{ leave_request.reviewed_by.get_full_name }}</td>
+                        </tr>
+                        <tr>
+                            <th>Reviewed At:</th>
+                            <td>{{ leave_request.reviewed_at|date:"M d, Y \a\t g:i A" }}</td>
+                        </tr>
+                        {% endif %}
+                        {% if leave_request.review_comments %}
+                        <tr>
+                            <th>Review Comments:</th>
+                            <td>{{ leave_request.review_comments|linebreaks }}</td>
+                        </tr>
+                        {% endif %}
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- History Sidebar -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-clock-history me-2"></i> Request History
+                </div>
+                <div class="card-body">
+                    {% if history %}
+                    <div class="timeline">
+                        {% for item in history %}
+                        <div class="mb-3">
+                            <div class="d-flex align-items-start">
+                                <div class="flex-shrink-0">
+                                    <i class="bi bi-circle-fill text-primary"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <strong>{{ item.action }}</strong><br>
+                                    <small class="text-muted">
+                                        by {{ item.performed_by.get_full_name }}<br>
+                                        {{ item.timestamp|date:"M d, Y g:i A" }}
+                                    </small>
+                                    {% if item.comments %}
+                                    <p class="mb-0 mt-1 text-muted small">{{ item.comments }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted text-center">No history available</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+{% endblock %}

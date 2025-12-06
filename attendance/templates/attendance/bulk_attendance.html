@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Bulk Mark Attendance - HR360{% endblock %}
+
+{% block page_title %}Bulk Mark Attendance{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-people me-2"></i> Bulk Mark Attendance
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Mark attendance for multiple employees at once. Only unmarked employees will be affected.
+                    </div>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Date *</label>
+                            {{ form.date }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Department (Optional)</label>
+                            {{ form.department }}
+                            <small class="text-muted">Leave empty to mark all departments</small>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Mark All As</label>
+                            {{ form.mark_all_as }}
+                        </div>
+                        
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-check-circle me-2"></i> Bulk Mark Attendance
+                            </button>
+                            <a href="{% url 'attendance_list' %}" class="btn btn-secondary btn-lg">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

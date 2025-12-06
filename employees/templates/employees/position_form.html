@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ action }} Position - HR360{% endblock %}
+
+{% block page_title %}{{ action }} Position{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Position Title *</label>
+                                {{ form.title }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Position Code *</label>
+                                {{ form.code }}
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Department *</label>
+                            {{ form.department }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            {{ form.description }}
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Min Salary</label>
+                                {{ form.salary_range_min }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Max Salary</label>
+                                {{ form.salary_range_max }}
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                {{ form.is_active }}
+                                <label class="form-check-label">Active</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-2"></i> {{ action }}
+                        </button>
+                        <a href="{% url 'position_list' %}" class="btn btn-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

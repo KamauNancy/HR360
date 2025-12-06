@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Employee - HR360{% endblock %}
+
+{% block page_title %}Delete Employee{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i> Confirm Deletion</h5>
+                </div>
+                <div class="card-body">
+                    <p>Are you sure you want to delete the following employee?</p>
+                    <div class="alert alert-warning">
+                        <strong>{{ employee.get_full_name }}</strong><br>
+                        <small>Employee ID: {{ employee.employee_id }}</small><br>
+                        <small>{{ employee.position.title }} - {{ employee.department.name }}</small>
+                    </div>
+                    <p class="text-danger">
+                        <i class="bi bi-info-circle me-2"></i>
+                        This action will deactivate the employee record. It can be reactivated later if needed.
+                    </p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash me-2"></i> Yes, Delete Employee
+                        </button>
+                        <a href="{% url 'employee_detail' employee.pk %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle me-2"></i> Cancel
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

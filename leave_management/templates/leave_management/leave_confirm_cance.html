@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Cancel Leave Request - HR360{% endblock %}
+
+{% block page_title %}Cancel Leave Request{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6">
+            <div class="card border-warning">
+                <div class="card-header bg-warning text-white">
+                    <h5 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i> Confirm Cancellation</h5>
+                </div>
+                <div class="card-body">
+                    <p>Are you sure you want to cancel the following leave request?</p>
+                    <div class="alert alert-info">
+                        <strong>Leave Type:</strong> {{ leave_request.leave_type.name }}<br>
+                        <strong>Duration:</strong> {{ leave_request.start_date|date:"M d" }} - {{ leave_request.end_date|date:"M d, Y" }}<br>
+                        <strong>Days:</strong> {{ leave_request.days_requested }} days<br>
+                        <strong>Status:</strong> {{ leave_request.get_status_display }}
+                    </div>
+                    <form method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-x-circle me-2"></i> Yes, Cancel Request
+                        </button>
+                        <a href="{% url 'leave_detail' leave_request.pk %}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left me-2"></i> Go Back
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Departments - HR360{% endblock %}
+
+{% block page_title %}Departments{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h4><i class="bi bi-building me-2"></i> Departments</h4>
+        </div>
+        <div class="col-md-6 text-end">
+            <a href="{% url 'department_create' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-2"></i> Add Department
+            </a>
+            <a href="{% url 'employee_list' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-2"></i> Back to Employees
+            </a>
+        </div>
+    </div>
+    
+    <div class="row">
+        {% for dept in departments %}
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ dept.name }}</h5>
+                    <p class="text-muted">Code: {{ dept.code }}</p>
+                    <p>{{ dept.description|truncatewords:20 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-info">{{ dept.employee_count }} employees</span>
+                        <a href="{% url 'department_update' dept.pk %}" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-pencil"></i> Edit
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <i class="bi bi-inbox" style="font-size: 4rem; color: #ccc;"></i>
+            <h5 class="mt-3 text-muted">No departments found</h5>
+            <a href="{% url 'department_create' %}" class="btn btn-primary mt-3">
+                <i class="bi bi-plus-circle me-2"></i> Create First Department
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
